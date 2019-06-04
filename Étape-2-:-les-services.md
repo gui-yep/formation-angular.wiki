@@ -123,13 +123,13 @@ Puis modifiez ou créez le template (en copiant celui de `rounded-img`) de la so
 
 Testez, vous devrez entendre le son du mot !
 
-# Service de données
+# Services de données
 
 Avant de jouer des sons partout, nous devons récupérer la base de données de graphèmes et de mots.
 
 Pour cela on va encore créer des services et aussi créer des classes que l'on suffixera `model.ts` mais qui ne sont pas des composants spécifique à Angular (ce sont de simple classes TypeScript). Ces modèles décrivent la structure de donnée des éléments manipulés et fournissent parfois quelques fonctions utiles pour manipuler ces données (getters/setters, parsing).
 
-Nos service de données renverrons des instances de ces modèles.
+Nos services de données renverrons des instances de ces modèles.
 
 ## Données locales
 
