@@ -50,6 +50,8 @@ Une fois tous nos outils installés, vous pouvez créer votre premier projet Ang
 
 Ça devrait prendre un peu de temps, pas de panique, c'est normal, il y a beaucoup de paquets à télécharger.
 
+_Attention : Si un message d'erreur vous informe d'un problème avec le fichier README.md, il vous est possible de renommer ce fichier en README.md.old par exemple, puis de lancer la création du projet. Une fois les paquets téléchargés, il vous suffit alors de supprimer le README.md récemment créé par Angular puis de renommer à nouveau le fichier README.md.old en README.md_
+
 Une fois que c'est fini, vous devriez pouvoir lancer votre première appli Angular :
 
 `cd formation-angular`
