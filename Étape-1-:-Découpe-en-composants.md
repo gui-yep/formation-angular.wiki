@@ -63,7 +63,7 @@ _Note : tous nos composants seront écrit en suivant les [guides de style défin
 
 On aimerait mettre dans un composant à part, le code suivant qui est utilisé plusieurs fois dans `src/app/dictation.component.html` avec des classes d’icône différentes et parfois du texte :
 
-```
+```html
 <!-- du code avant -->
     <button class="btn btn-primary btn-sm"><span class="oi oi-random"></span></button>
 <!-- du code après -->
@@ -77,7 +77,9 @@ On va d'abord le créer avec `angular-cli` :
 
 On déplace ensuite le code du `button `dans le fichier `icon-button/icon-button.component.html` en le modifiant légèrement :
 
-`<button class="btn btn-primary btn-sm"><span class="oi oi-{{name}}"></span>{{text}}</button>`
+```html
+<button class="btn btn-primary btn-sm"><span class="oi oi-{{name}}"></span>{{text}}</button>
+```
 
 `name `et `text `constituent des propriétés bindées dont on parle plus bas. Elles nous permettront de pouvoir réutiliser le composant.
 
@@ -85,7 +87,7 @@ Comme nous utilisons déjà les classes css de [bootstrap](https://getbootstrap.
 
 Ensuite, il convient de modifier légèrement le fichier `icon-button/icon-button.component.ts` pour rajouter des propriétés bindées au composant via la directive `@Input()` :
 
-```
+```typescript
 // Notez l'import du symbole Input
 import { Component, Input } from "@angular/core";
 
