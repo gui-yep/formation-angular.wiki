@@ -308,9 +308,9 @@ export class GraphemeService {
 }
 ```
 
-La fonction `getGraphemes `récupère les graphèmes décris dans le fichier `graphemes-fr.ts` et les transforme en instances de type `Grapheme`, elle renvoie un objet de type `LanguageGraphemes`.
+La fonction `getGraphemes `récupère les graphèmes décrits dans le fichier `graphemes-fr.ts` et les transforme en instances de type `Grapheme`, elle renvoie un objet de type `LanguageGraphemes`.
 
-Veillez à modifier le fichier `app.module.ts` afin qu'il inclut `GraphemeService `dans les `providers`.
+Veillez à modifier le fichier `app.module.ts` afin qu'il inclue `GraphemeService `dans les `providers`.
 
 **Exercice**
 
