@@ -22,7 +22,7 @@ Pour créer un nouveau composant, rien de plus simple, vous pouvez utiliser `ang
 
 Afin de vous aider à démarrer, voici le détail de la création des deux premiers composants, à vous de faire le reste en autonomie. Bien sûr, l'entraide entre stagiaires est la bienvenue et je suis là pour répondre aux questions.
 
-## Composant principal : Dictation
+## Composant principal : `Dictation`
 
 Pour l'instant, l'application n'a qu'un seul composant et il s'agit de `AppComponent`. Par convention, c'est le nom donné au composant qui contient les autres composants de l'application.
 
@@ -75,7 +75,7 @@ On déplace ensuite le code du `button `dans le fichier `icon-button/icon-button
 
 `name `et `text `constituent des propriétés bindées dont on parle plus bas. Elles nous permettront de pouvoir réutiliser le composant.
 
-Comme nous utilisons déjà les classes css de [bootstrap](https://getbootstrap.com/docs/4.0/components/buttons/)et de [open iconic](https://useiconic.com/open/), nous ne créerons pas de styles CSS spécifiques à ce composant. On peut donc supprimer le fichier `icon-button/icon-button.component.css` qu'`angular-cli` a créé pour nous.
+Comme nous utilisons déjà les classes css de [bootstrap](https://getbootstrap.com/docs/4.0/components/buttons/)et de [open iconic](https://useiconic.com/open/), nous ne créerons pas de styles CSS spécifiques à ce composant. On peut donc supprimer le fichier `icon-button/icon-button.component.css` qu'`angular-cli` a créé pour nous, et supprimer la référence à cette feuille de style dans `icon-button/icon-button.component.ts`.
 
 Ensuite, il convient de modifier légèrement le fichier `icon-button/icon-button.component.ts` pour rajouter des propriétés bindées au composant via la directive `@Input()` :
 
@@ -83,6 +83,7 @@ Ensuite, il convient de modifier légèrement le fichier `icon-button/icon-butto
 // Notez l'import du symbole Input
 import { Component, Input } from "@angular/core";
 
+// Notez également la suppression de la ligne "styleUrls: ['./icon-button.component.css']" qui appelait la feuille de style
 @Component({
   selector: "icon-button",
   templateUrl: "./icon-button.component.html"
@@ -95,3 +96,19 @@ export class IconButtonComponent {
   @Input() text: string;
 }
 ```
+
+Finalement, on pourra utiliser notre composant dans `dictation/dictation.component.html`
+
+```
+<div class="col-1">
+  <icon-button name="grid-two-up"></icon-button>
+</div>
+```
+
+Si on veut spécifier son texte, on utilisera la propriété `text `:
+
+`<icon-button name="arrow-thick-right" text="Ou, Oi, Eau"></icon-button>`
+
+Et voilà, on a maintenant un composant réutilisable !
+
+Bien sûr, ce n'est pas toujours aussi évident et vous allez vous poser des questions à certains moments, les sections suivantes sont là pour vous donner des pistes. La section "Rappel sur le templating" tout à la fin peut aussi vous être utile.
