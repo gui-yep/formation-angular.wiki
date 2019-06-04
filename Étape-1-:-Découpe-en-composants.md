@@ -107,7 +107,7 @@ export class IconButtonComponent {
 
 Finalement, on pourra utiliser notre composant dans `dictation/dictation.component.html`
 
-```
+```html
 <div class="col-1">
   <app-icon-button name="grid-two-up"></app-icon-button>
 </div>
@@ -115,7 +115,9 @@ Finalement, on pourra utiliser notre composant dans `dictation/dictation.compone
 
 Si on veut spécifier son texte, on utilisera la propriété `text `:
 
-`<app-icon-button name="arrow-thick-right" text=" Ou, Oi, Eau"></app-icon-button>`
+```html
+<app-icon-button name="arrow-thick-right" text=" Ou, Oi, Eau"></app-icon-button>
+```
 
 Et voilà, on a maintenant un composant réutilisable !
 
@@ -141,7 +143,7 @@ Il convient donc de les déplacer dans le fichier css global pour toute l'applic
 
 Pour donner une valeur par défaut à `name`, il suffit simplement de faire ça dans la définition de classe :
 
-```
+```typescript
 // ... code avant
 export class RevealButtonComponent extends IconButtonComponent {
   name = "eye";
@@ -152,7 +154,9 @@ Après, il aura un comportement spécifique et permettra d'afficher la solution 
 
 **Attention :** assurez-vous de bien avoir importé `IconButtonComponent `de cette manière :
 
-`import { IconButtonComponent } from "../icon-button/icon-button.component";`
+```typescript
+import { IconButtonComponent } from "../icon-button/icon-button.component";
+```
 
 ### Utilisation du template et des classes css d'un autre composant
 
@@ -160,7 +164,7 @@ Il est possible d'emprunter le template et les classes CSS d'un autre composant 
 
 On peut donc par exemple faire ça :
 
-```
+```typescript
 @Component({
   selector: "reveal-button",
   templateUrl: "../icon-button/icon-button.component.html",
@@ -194,7 +198,7 @@ Par exemple, les composants `word-grapheme` et `board-grapheme` héritent du com
 
 Pour faire cela, rien de plus simple, vous n'avez qu'à utiliser le mot clé `extends `et vous pouvez aussi partager des fichiers templates et des css comme cela :
 
-```
+```typescript
 import { Component } from "@angular/core";
 
 import { GraphemeComponent } from "../grapheme/grapheme.component";
@@ -220,7 +224,7 @@ Pour ce faire, vous pouvez utiliser le sélecteur css [`:host`](https://angular.
 
 Exemple pour le composant `grapheme `:
 
-```
+```css
 :host {
   border-radius: 50%;
   text-align: center;
@@ -234,11 +238,15 @@ Vous pouvez donc supprimer le fichier `grapheme.component/grapheme.component.htm
 
 Remplacez la ligne :
 
-`templateUrl: './grapheme.component.html',`
+```typescript
+templateUrl: './grapheme.component.html',
+```
 
 par :
 
-`template: '{{representation}}',`
+```typescript
+template: '{{representation}}',
+```
 
 ## `word`
 
@@ -248,7 +256,7 @@ Pour cela, on utilise la directive de template [`ngFor`](https://angular.io/guid
 
 Exemple du composant `word `dans `src/app/word/word.component.html` :
 
-```
+```html
 <!-- code avant le ngFor -->
   <div
     *ngFor="let rep of word.split('')"
@@ -262,11 +270,13 @@ Exemple du composant `word `dans `src/app/word/word.component.html` :
 
 On pourra ainsi créer le composant `word `dans `src/app/dictation/dictation.component.html` de la sorte :
 
-`<app-word [word]="currentWord"></app-word>`
+```html
+<app-word [word]="currentWord"></app-word>
+```
 
 Où `currentWord `est pour l'instant défini dans `src/app/dictation/dictation.component.ts `:
 
-```
+```typescript
 // ...
 export class DictationComponent {
   currentWord = "pamplemousse";
@@ -277,7 +287,7 @@ export class DictationComponent {
 
 Après la création de tous ces composants, votre fichier `src/app/dictation/dictation.component.html` devrait ressembler à ça :
 
-```
+```html
 <div class="container">
   <div class="row no-gutters word-row">
     <div class="col-1">
@@ -316,7 +326,7 @@ Après la création de tous ces composants, votre fichier `src/app/dictation/dic
 
 N'oubliez pas de définir `currentChild `dans `src/app/dictation/dictation.component.ts `, ainsi que les fonctions nécessaires à l'affichage des `board-grapheme `:
 
-```
+```typescript
 // ...
 export class DictationComponent implements OnInit {
 
@@ -341,11 +351,15 @@ Après avoir fait ce découpage intensif, vous pouvez passer à l'étape suivant
 
 Quand on passe une propriété statique (uniquement pour les chaînes de caractères) :
 
-`<icon-button name="random"></icon-button>`
+```html
+<icon-button name="random"></icon-button>
+```
 
 Quand on passe une propriété dynamique (lié souvent à une propriété d'un composant ou une variable de template) :
 
-`<board-grapheme [representation]="rep"></board-grapheme>`
+```html
+<board-grapheme [representation]="rep"></board-grapheme>
+```
 
 Ici `rep `est une variable locale de template.
 
@@ -353,7 +367,7 @@ Ici `rep `est une variable locale de template.
 
 Pour permettre à une propriété d'un composant d'être définie dans sa déclaration Html, il faut utilisé le décorateur `@Input()` comme ceci :
 
-```
+```typescript
 // Ajout de l'import
 import { Component, Input } from "@angular/core";
 // ...
@@ -369,7 +383,7 @@ Une fois que notre composant contient des propriétés (bindées ou non), on peu
 
 Exemple de la déclaration du composant `grapheme.component.ts` (pas besoin d'utiliser un fichier html externe vu que le template est minimaliste) :
 
-```
+```typescript
 @Component({
   selector: "grapheme",
   // Les {{ }} permettent d’interpréter du code, seul les propriétés internes au composant sont accessibles
