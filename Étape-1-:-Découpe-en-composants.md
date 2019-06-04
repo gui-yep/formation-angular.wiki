@@ -211,3 +211,23 @@ Certains éléments de l'interface (comme le composant `grapheme`) ne contiennen
 Pour ce faire, vous pouvez utiliser le sélecteur css [`:host`](https://angular.io/guide/component-styles#host) spécifique à Angular.
 
 Exemple pour le composant `grapheme `:
+
+```
+:host {
+  border-radius: 50%;
+  text-align: center;
+  font-family: "Cursive standard";
+  width: 95%;
+  height: 95%;
+}
+```
+
+Vous pouvez donc supprimer le fichier `grapheme.component/grapheme.component.html` et opérer les modifications suivantes au fichier `grapheme.component/grapheme.component.ts `:
+
+Remplacez la ligne :
+
+`templateUrl: './grapheme.component.html',`
+
+par :
+
+`template: '{{representation}}',`
