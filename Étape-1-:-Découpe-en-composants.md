@@ -57,9 +57,11 @@ _Note : tous nos composants seront écrit en suivant les [guides de style défin
 
 On aimerait mettre dans un composant à part, le code suivant qui est utilisé plusieurs fois dans `src/app/dictation.component.html` avec des classes d’icône différentes et parfois du texte :
 
-`<!-- du code avant -->`  
-    `<button class="btn btn-primary btn-sm"><span class="oi oi-random"></span></button>`  
-`<!-- du code après -->`
+```
+<!-- du code avant -->
+    `<button class="btn btn-primary btn-sm"><span class="oi oi-random"></span></button>
+<!-- du code après -->
+```
 
 Nous allons appeler ce composant `icon-button`.
 
