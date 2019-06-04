@@ -118,3 +118,9 @@ Bien sûr, ce n'est pas toujours aussi évident et vous allez vous poser des que
 Comme on cherche à créer des composants réutilisables (c'est le cas de `icon-button`), il nous faut un moyen pour les paramétrer.
 
 Cela se fait avec l'aide de ce que l'on appelle le ["property binding"](https://angular.io/guide/template-syntax#property-binding--property-), c'est une extension des [propriétés DOM](https://angular.io/guide/template-syntax#html-attribute-vs-dom-property) qui permet de passer des propriétés d'un composant parent à un composant enfant.
+
+## Le style global
+
+Les classes css `box `et `in-box` définies dans `dictation/dictation.component.css` vont être utilisées un peu partout dans l'application.
+
+Il convient donc de les déplacer dans le fichier css global pour toute l'application qui se trouve dans `src/styles.css`.
