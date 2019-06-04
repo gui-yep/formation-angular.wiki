@@ -208,6 +208,6 @@ Il sera par la suite possible de jouer des sons en cliquant sur les `grapheme `e
 
 Certains éléments de l'interface (comme le composant `grapheme`) ne contiennent qu'un `div `qui peut s'avérer inutile quand il se transforme en composant, dans ce cas, on peut supprimer le div et rajouter des styles sur le composant lui-même.
 
-Pour ce faire, vous pouvez utiliser le sélecteur css `[:host](https://angular.io/guide/component-styles#host)` spécifique à Angular.
+Pour ce faire, vous pouvez utiliser le sélecteur css [`:host`](https://angular.io/guide/component-styles#host) spécifique à Angular.
 
 Exemple pour le composant `grapheme `:
