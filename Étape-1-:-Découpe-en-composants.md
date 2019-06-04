@@ -112,3 +112,9 @@ Si on veut spécifier son texte, on utilisera la propriété `text `:
 Et voilà, on a maintenant un composant réutilisable !
 
 Bien sûr, ce n'est pas toujours aussi évident et vous allez vous poser des questions à certains moments, les sections suivantes sont là pour vous donner des pistes. La section "Rappel sur le templating" tout à la fin peut aussi vous être utile.
+
+## Un mot sur le "property binding"
+
+Comme on cherche à créer des composants réutilisables (c'est le cas de `icon-button`), il nous faut un moyen pour les paramétrer.
+
+Cela se fait avec l'aide de ce que l'on appelle le ["property binding"](https://angular.io/guide/template-syntax#property-binding--property-), c'est une extension des [propriétés DOM](https://angular.io/guide/template-syntax#html-attribute-vs-dom-property) qui permet de passer des propriétés d'un composant parent à un composant enfant.
