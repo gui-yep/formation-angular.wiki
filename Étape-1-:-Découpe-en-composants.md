@@ -101,13 +101,13 @@ Finalement, on pourra utiliser notre composant dans `dictation/dictation.compone
 
 ```
 <div class="col-1">
-  <icon-button name="grid-two-up"></icon-button>
+  <app-icon-button name="grid-two-up"></app-icon-button>
 </div>
 ```
 
 Si on veut spécifier son texte, on utilisera la propriété `text `:
 
-`<icon-button name="arrow-thick-right" text="Ou, Oi, Eau"></icon-button>`
+`<app-icon-button name="arrow-thick-right" text="Ou, Oi, Eau"></app-icon-button>`
 
 Et voilà, on a maintenant un composant réutilisable !
 
