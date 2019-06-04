@@ -77,17 +77,19 @@ Comme nous utilisons déjà les classes css de [bootstrap](https://getbootstrap.
 
 Ensuite, il convient de modifier légèrement le fichier `icon-button/icon-button.component.ts` pour rajouter des propriétés bindées au composant via la directive `@Input()` :
 
-`// Noté l'import du symbole Input`  
-`import { Component, Input } from "@angular/core";`  
+```
+// Notez l'import du symbole Input
+import { Component, Input } from "@angular/core";
 
-`@Component({`  
-  `selector: "icon-button",`  
-  `templateUrl: "./icon-button.component.html"`  
-`})`  
-`export class IconButtonComponent {`  
-  `// Tout comme la @Component, il s'agit de directives qui sont des fonctions`  
-  `// appelées au moment de la déclaration. Il faut bien appeler `@Input()``  
-  `// sans oublier les parenthèses.`  
-  `@Input() name: string;`  
-  `@Input() text: string;`  
-`}`  
+@Component({
+  selector: "icon-button",
+  templateUrl: "./icon-button.component.html"
+})
+export class IconButtonComponent {
+  // Tout comme la @Component, il s'agit de directives qui sont des fonctions
+  // appelées au moment de la déclaration. Il faut bien appeler `@Input()`
+  // sans oublier les parenthèses.
+  @Input() name: string;
+  @Input() text: string;
+}
+```
