@@ -124,3 +124,18 @@ Cela se fait avec l'aide de ce que l'on appelle le ["property binding"](https://
 Les classes css `box `et `in-box` définies dans `dictation/dictation.component.css` vont être utilisées un peu partout dans l'application.
 
 Il convient donc de les déplacer dans le fichier css global pour toute l'application qui se trouve dans `src/styles.css`.
+
+# Autres composants
+
+## `reveal-button`
+
+`reveal-button` est simplement une sous-classe de `icon-button` avec l’icône `eye `utilisé par défaut et une `width `à 100%.
+
+Pour donner une valeur par défaut à `name`, il suffit simplement de faire ça dans la définition de classe :
+
+```
+// ... code avant
+export class RevealButtonComponent extends IconButtonComponent {
+  name = "eye";
+}
+```
