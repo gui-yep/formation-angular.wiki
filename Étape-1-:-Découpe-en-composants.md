@@ -107,7 +107,7 @@ Finalement, on pourra utiliser notre composant dans `dictation/dictation.compone
 
 Si on veut spécifier son texte, on utilisera la propriété `text `:
 
-`<app-icon-button name="arrow-thick-right" text="Ou, Oi, Eau"></app-icon-button>`
+`<app-icon-button name="arrow-thick-right" text=" Ou, Oi, Eau"></app-icon-button>`
 
 Et voilà, on a maintenant un composant réutilisable !
 
