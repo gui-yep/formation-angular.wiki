@@ -47,9 +47,9 @@ On a de la chance car la fonction [`play`](https://developer.mozilla.org/en-US/d
 
 Notre classe `SoundService `est donc toute simple :
 
+```typescript
 import { Injectable } from "@angular/core";
 
-```typescript
 @Injectable({
   providedIn: 'root'
 })
@@ -123,3 +123,217 @@ Puis modifiez ou créez le template (en copiant celui de `rounded-img`) de la so
 
 Testez, vous devrez entendre le son du mot !
 
+# Service de données
+
+Avant de jouer des sons partout, nous devons récupérer la base de données de graphèmes et de mots.
+
+Pour cela on va encore créer des services et aussi créer des classes que l'on suffixera `model.ts` mais qui ne sont pas des composants spécifique à Angular (ce sont de simple classes TypeScript). Ces modèles décrivent la structure de donnée des éléments manipulés et fournissent parfois quelques fonctions utiles pour manipuler ces données (getters/setters, parsing).
+
+Nos service de données renverrons des instances de ces modèles.
+
+## Données locales
+
+### GraphemeService
+
+Les graphèmes d'une langue sont fixes, inutile donc de permettre leur édition par l'utilisateur (en tout cas pour le moment).
+
+Créez un fichier `src/app/grapheme/grapheme-fr.ts` qui contient tous les graphèmes représentant les voyelles, les consonnes et les phonèmes complexes (ou, on, etc.) ainsi que les graphèmes qui peuvent avoir plusieurs sons (le "e" par exemple peut se prononcer de plusieurs manières) :
+
+```typescript
+export const GRAPHEMES = {
+  vowels: ["a", "â", "e", "é", "è", "ê", "i", "ï", "î", "o", "u", "y"],
+  consonants: [
+    "b",
+    "c",
+    "ç",
+    "d",
+    "f",
+    "g",
+    "h",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "v",
+    "w",
+    "x",
+    "z"
+  ],
+  complexes: [
+    "ou",
+    "ai",
+    "ei",
+    "er",
+    "ed",
+    "et",
+    "ette",
+    "en",
+    "an",
+    "on",
+    "tion",
+    "oi",
+    "oin",
+    "ch",
+    "ph",
+    "gu",
+    "qu",
+    "eau",
+    "au",
+    "ain",
+    "in",
+    "un",
+    "ein",
+    "ien",
+    "œu",
+    "eu",
+    "ill",
+    "euil",
+    "ail",
+    "eil",
+    "eille"
+  ],
+  multipleSoundsGraphemes: {
+    e: ["e", "è", "é"],
+    c: ["c", "s"],
+    g: ["g", "j"],
+    s: ["s", "z"],
+    x: ["x", "ks", "s"],
+    o: ["o", "ô"],
+    w: ["w", "v"]
+  }
+};
+```
+
+Ces données sont contenues directement dans les sources de l'application et ne nécessiteront donc pas d'appel asynchrone à un service distant.
+
+Ce fichier représente des "données brutes" faciles à éditer que le service `GraphemeService `transformera en modèle de type `Grapheme `utilisable dans notre application.
+
+Voici le code de la classe `Grapheme `à mettre dans le fichier `grapheme/grapheme.model.ts`
+
+```typescript
+export enum GraphemeType {
+  vowel,
+  consonant,
+  complex
+}
+
+export class Grapheme {
+  protected color: string;
+
+  constructor(
+    private graphemeType: GraphemeType,
+    //A grapheme can represent sevral phonems
+    //ie : the letter "e" in french
+    private phonems: string[],
+    private _representation: string
+  ) {
+    switch (this.graphemeType) {
+      case GraphemeType.vowel:
+        this.color = "blue";
+        break;
+      case GraphemeType.consonant:
+        this.color = "red";
+        break;
+      case GraphemeType.complex:
+        this.color = "green";
+        break;
+      default:
+        this.color = "blue";
+        break;
+    }
+  }
+
+  get representation() {
+    return this._representation;
+  }
+}
+```
+
+Et voici le code de `GraphemeService `à placer dans `grapheme/grapheme.service.ts` : 
+
+```typescript
+import { Injectable } from "@angular/core";
+
+import { Grapheme, GraphemeType } from "./grapheme.model";
+
+import { GRAPHEMES } from "./graphemes-fr.data";
+
+export type LanguageGraphemes = {
+  vowels: Grapheme[];
+  consonants: Grapheme[];
+  complexes: Grapheme[];
+};
+
+@Injectable()
+export class GraphemeService {
+  private createGrapheme(type, representation) {
+    let phonems;
+    if (GRAPHEMES.multipleSoundsGraphemes[representation] != null) {
+      phonems = GRAPHEMES.multipleSoundsGraphemes[representation];
+    } else {
+      phonems = [representation];
+    }
+    return new Grapheme(type, phonems, representation);
+  }
+
+  getGraphemes() {
+    const graphemes: LanguageGraphemes = {
+      vowels: [],
+      consonants: [],
+      complexes: []
+    };
+
+    GRAPHEMES.vowels.forEach(representation => {
+      graphemes.vowels.push(this.createGrapheme(GraphemeType.vowel, representation));
+    });
+
+    GRAPHEMES.consonants.forEach(representation => {
+      graphemes.consonants.push(
+        this.createGrapheme(GraphemeType.consonant, representation)
+      );
+    });
+
+    GRAPHEMES.complexes.forEach(representation => {
+      graphemes.complexes.push(this.createGrapheme(GraphemeType.complex, representation));
+    });
+
+    return graphemes;
+  }
+}
+```
+
+La fonction `getGraphemes `récupère les graphèmes décris dans le fichier `graphemes-fr.ts` et les transforme en instances de type `Grapheme`, elle renvoie un objet de type `LanguageGraphemes`.
+
+Veillez à modifier le fichier `app.module.ts` afin qu'il inclut `GraphemeService `dans les `providers`.
+
+**Exercice**
+
+En utilisant `GraphemeService `dans le composant `dictation`, vous récupérerez les graphèmes à l'initialisation du composant dans la fonction `ngOnInit `qui doit être déjà déclaré si vous avez utilisé `angular-cli `pour généré le fichier.
+
+Vous transformerez ainsi la variable `boardGraphemes `qui était jusqu'ici de type `string[]` par une variable de type `Grapheme[]` et dont le contenu est l'ensemble des voyelles et des consonnes.
+
+```typescript
+// Code à mettre dans le ngOnInit après l'appel à getGraphemes()
+this.boardGraphemes = [
+  ...this.graphemes.vowels,
+  ...this.graphemes.consonants
+];
+```
+
+Maintenant, il faut modifier cette partie du fichier `dictation.component.html` pour utiliser la propriété `representation `des graphèmes :
+
+```html
+<div
+  *ngFor="let rep of graphemeRow(row)"
+  class="col-1 box">
+  <board-grapheme class="in-box" [representation]="rep"></board-grapheme>
+</div>
+```
+
+Vous devriez voir à nouveau les lettres s'afficher.
