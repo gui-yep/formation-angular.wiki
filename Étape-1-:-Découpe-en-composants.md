@@ -139,3 +139,75 @@ export class RevealButtonComponent extends IconButtonComponent {
   name = "eye";
 }
 ```
+
+Après, il aura un comportement spécifique et permettra d'afficher la solution en cliquant sur le bouton.
+
+**Attention :** assurez-vous de bien avoir importé `IconButtonComponent `de cette manière :
+
+`import { IconButtonComponent } from "../icon-button/icon-button.component";`
+
+### Utilisation du template et des classes css d'un autre composant
+
+Il est possible d'emprunter le template et les classes CSS d'un autre composant en les référençant lors de la déclaration du composant via la directive `@Component`.
+
+On peut donc par exemple faire ça :
+
+```
+@Component({
+  selector: "reveal-button",
+  templateUrl: "../icon-button/icon-button.component.html",
+  styleUrls: ["../icon-button/icon-button.component.css", "./reveal-button.component.css"]
+})
+```
+
+_**Note :** Cela ne marchera pas ici, car nous avons préalablement supprimé le fichier `icon-button.component.css`, mais cette technique nous sera utile pour plus tard._
+
+**Attention :** Il vous faudra également effacer la méthode `constructor()` du fichier `reveal-button.component.ts`, sous peine de subir un message d'erreur, `reveal-button.component` étant lié à `icon-button.component`, il se sert de sa méthode `constructor()` et n'a pas besoin d'appeler la sienne.
+
+## `rounded-img`
+
+`rounded-img` est un composant aussi simple que `icon-button`. Il prend un paramètre `name `qui est le nom de l'image à afficher.
+
+Vous ne devriez pas avoir de mal à le créer.
+
+## `word-img`
+
+Pour l'instant, `word-img` dérive de `rounded-img` , utilise ses templates et ses classes CSS et ne fait rien de plus. (N'oubliez pas d'effacer sa méthode `constructor()`)
+
+Après, ce sera un composant plus complexe qui permet d'écouter le mot en question quand on clique dessus.
+
+## `grapheme`, `word-grapheme` et `board-grapheme`
+
+Dans cette application, les enfants manipulent des [graphèmes](https://fr.wikipedia.org/wiki/Graph%C3%A8me). Ils serait bien d'avoir une classe générique qui décrit comment on rend un graphème puis des composants qui spécifient `grapheme `et qui ont une couleur différentes et par la suite des fonctionnalités en plus.
+
+Les composants étant des [classes typescript](https://www.typescriptlang.org/docs/handbook/classes.html), il est possible de faire de l'héritage.
+
+Par exemple, les composants `word-grapheme` et `board-grapheme` héritent du composant mère `grapheme`.
+
+Pour faire cela, rien de plus simple, vous n'avez qu'à utiliser le mot clé `extends `et vous pouvez aussi partager des fichiers templates et des css comme cela :
+
+```
+import { Component } from "@angular/core";
+
+import { GraphemeComponent } from "../grapheme/grapheme.component";
+
+@Component({
+  selector: "word-grapheme",
+  template: "{{representation}}",
+  styleUrls: [
+    "./word-grapheme.component.css",
+    "../grapheme/grapheme.component.css"
+  ]
+})
+export class WordGraphemeComponent extends GraphemeComponent {}
+```
+
+Il sera par la suite possible de jouer des sons en cliquant sur les `grapheme `et de glisser (draggable) les `board-grapheme` et de les deposer (droppable) sur les `word-grapheme`. Mais nous verrons ça plus tard.
+
+### Le sélecteur `:host`
+
+Certains éléments de l'interface (comme le composant `grapheme`) ne contiennent qu'un `div `qui peut s'avérer inutile quand il se transforme en composant, dans ce cas, on peut supprimer le div et rajouter des styles sur le composant lui-même.
+
+Pour ce faire, vous pouvez utiliser le sélecteur css `[:host](https://angular.io/guide/component-styles#host)` spécifique à Angular.
+
+Exemple pour le composant `grapheme `:
