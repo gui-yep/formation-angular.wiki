@@ -2,7 +2,11 @@
 
 Une fois votre application Angular créée et fonctionnelle, nous pouvons commencer à coder notre dictée Montessori.
 
-## // TODO : remplacer git checkout + branche
+Mettez vous sur le bon commit grâce à un :
+
+`git checkout ebe2815`
+
+puis faites `ng serve`
 
 Vous voici avec une première maquette d'interface purement Html/Css.
 
