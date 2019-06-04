@@ -22,7 +22,7 @@ Pour créer un nouveau composant, rien de plus simple, vous pouvez utiliser `ang
 
 Afin de vous aider à démarrer, voici le détail de la création des deux premiers composants, à vous de faire le reste en autonomie. Bien sûr, l'entraide entre stagiaires est la bienvenue et je suis là pour répondre aux questions.
 
-# Composant principal : Dictation
+## Composant principal : Dictation
 
 Pour l'instant, l'application n'a qu'un seul composant et il s'agit de `AppComponent`. Par convention, c'est le nom donné au composant qui contient les autres composants de l'application.
 
@@ -49,10 +49,18 @@ Il suffit donc de prendre le code de `app.component.html`, `app.component.css` e
 Il ne vous reste plus qu'à modifier `app.component.html` et le tour est joué !
 
 `<!-- Code à mettre an app.component.html -->`
+
 `<app-dictation></app-dictation>`
 
 _Note : tous nos composants seront écrit en suivant les [guides de style définis pour Angular](https://angular.io/guide/styleguide)._
 
-    
-    
-    
+## Un autre composant simple : `icon-button `
+
+On aimerait mettre dans un composant à part, le code suivant qui est utilisé plusieurs fois dans `src/app/dictation.component.html` avec des classes d’icône différentes et parfois du texte :
+
+`<!-- du code avant -->`
+
+  `<button class="btn btn-primary btn-sm"><span class="oi oi-random"></span></button>`
+
+`<!-- du code après -->`
+
