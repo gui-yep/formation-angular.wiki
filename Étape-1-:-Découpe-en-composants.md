@@ -74,3 +74,20 @@ On déplace ensuite le code du `button `dans le fichier `icon-button/icon-button
 `name `et `text `constituent des propriétés bindées dont on parle plus bas. Elles nous permettront de pouvoir réutiliser le composant.
 
 Comme nous utilisons déjà les classes css de [bootstrap](https://getbootstrap.com/docs/4.0/components/buttons/)et de [open iconic](https://useiconic.com/open/), nous ne créerons pas de styles CSS spécifiques à ce composant. On peut donc supprimer le fichier `icon-button/icon-button.component.css` qu'`angular-cli` a créé pour nous.
+
+Ensuite, il convient de modifier légèrement le fichier `icon-button/icon-button.component.ts` pour rajouter des propriétés bindées au composant via la directive `@Input()` :
+
+`// Noté l'import du symbole Input`  
+`import { Component, Input } from "@angular/core";`  
+
+`@Component({`  
+  `selector: "icon-button",`  
+  `templateUrl: "./icon-button.component.html"`  
+`})`  
+`export class IconButtonComponent {`  
+  `// Tout comme la @Component, il s'agit de directives qui sont des fonctions`  
+  `// appelées au moment de la déclaration. Il faut bien appeler `@Input()``  
+  `// sans oublier les parenthèses.`  
+  `@Input() name: string;`  
+  `@Input() text: string;`  
+`}`  
