@@ -16,3 +16,43 @@ Vous pouvez vous baser sur ce schéma pour déterminer le nom des composants et 
 
 ![découpe des components](https://github.com/Gui-Momo/formation-angular/blob/master/docs/img/decoupe_component.png)
 
+# Mes premiers composants
+
+Pour créer un nouveau composant, rien de plus simple, vous pouvez utiliser `angular-cli` ou créer les fichiers manuellement. Pour l'exercice nous allons utiliser `angular-cli` qui fait une partie du travail à notre place.
+
+Afin de vous aider à démarrer, voici le détail de la création des deux premiers composants, à vous de faire le reste en autonomie. Bien sûr, l'entraide entre stagiaires est la bienvenue et je suis là pour répondre aux questions.
+
+# Composant principal : Dictation
+
+Pour l'instant, l'application n'a qu'un seul composant et il s'agit de `AppComponent`. Par convention, c'est le nom donné au composant qui contient les autres composants de l'application.
+
+Notre application ne va pas avoir qu'un seul écran, il convient donc de déplacer l'interface de dictée (_dictation _en anglais) dans un composant à part.
+
+Créons ce composant à l'aide d'`angular-cli` :
+
+`ng g component --skipTests=true dictation`
+
+_Note: `skipTests=true` permet de préciser que l'on ne souhaite pas de fichier de tests unitaires._
+
+Un dossier dictation a été créé dans src/app avec :
+
+* Un fichier `dictation.component.ts` qui contiendra la classe TypeScript de notre composant
+* Un fichier `dictation.component.html` qui contient le template html du composant (la vue)
+* Un fichier `dictation.component.css` qui contiendra les éventuelles classes CSS propres aux composants.
+
+Le fichier `src/app/app.module.ts` a aussi été modifié pour permettre l'utilisation du composant <app-dictation> dans les templates de notre application.
+
+Pour l'instant, le composant `DictationComponent `va contenir tout ce que le composant `AppComponent `contenait.
+
+Il suffit donc de prendre le code de `app.component.html`, `app.component.css` et de le déplacer dans les fichiers de `dictation`.
+
+Il ne vous reste plus qu'à modifier `app.component.html` et le tour est joué !
+
+`<!-- Code à mettre an app.component.html -->`
+`<app-dictation></app-dictation>`
+
+_Note : tous nos composants seront écrit en suivant les [guides de style définis pour Angular](https://angular.io/guide/styleguide)._
+
+    
+    
+    
