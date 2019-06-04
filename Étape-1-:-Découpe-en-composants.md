@@ -48,9 +48,8 @@ Il suffit donc de prendre le code de `app.component.html`, `app.component.css` e
 
 Il ne vous reste plus qu'à modifier `app.component.html` et le tour est joué !
 
-`<!-- Code à mettre an app.component.html -->`
-
-`<app-dictation></app-dictation>`
+`<!-- Code à mettre an app.component.html -->
+<app-dictation></app-dictation>`
 
 _Note : tous nos composants seront écrit en suivant les [guides de style définis pour Angular](https://angular.io/guide/styleguide)._
 
@@ -58,9 +57,7 @@ _Note : tous nos composants seront écrit en suivant les [guides de style défin
 
 On aimerait mettre dans un composant à part, le code suivant qui est utilisé plusieurs fois dans `src/app/dictation.component.html` avec des classes d’icône différentes et parfois du texte :
 
-`<!-- du code avant -->`
-
-  `<button class="btn btn-primary btn-sm"><span class="oi oi-random"></span></button>`
-
-`<!-- du code après -->`
+`<!-- du code avant -->
+    <button class="btn btn-primary btn-sm"><span class="oi oi-random"></span></button>
+<!-- du code après -->`
 
