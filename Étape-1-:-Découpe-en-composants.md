@@ -61,3 +61,16 @@ On aimerait mettre dans un composant à part, le code suivant qui est utilisé p
     `<button class="btn btn-primary btn-sm"><span class="oi oi-random"></span></button>`  
 `<!-- du code après -->`
 
+Nous allons appeler ce composant `icon-button`.
+
+On va d'abord le créer avec `angular-cli` :
+
+`ng g component --skipTests=true icon-button`
+
+On déplace ensuite le code du `button `dans le fichier `icon-button/icon-button.component.html` en le modifiant légèrement :
+
+`<button class="btn btn-primary btn-sm"><span class="oi oi-{{name}}"></span>{{text}}</button>`
+
+`name `et `text `constituent des propriétés bindées dont on parle plus bas. Elles nous permettront de pouvoir réutiliser le composant.
+
+Comme nous utilisons déjà les classes css de [bootstrap](https://getbootstrap.com/docs/4.0/components/buttons/)et de [open iconic](https://useiconic.com/open/), nous ne créerons pas de styles CSS spécifiques à ce composant. On peut donc supprimer le fichier `icon-button/icon-button.component.css` qu'`angular-cli` a créé pour nous.
