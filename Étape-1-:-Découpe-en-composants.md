@@ -231,3 +231,141 @@ Remplacez la ligne :
 par :
 
 `template: '{{representation}}',`
+
+## `word`
+
+Le composant `word `doit contenir plusieurs `word-grapheme`. On doit pouvoir lui passer un mot (pour l'instant une simple chaîne de caractère) via des propriétés DOM `@Input()` et pour chaque graphème du mot, il créera un composant `word-grapheme`.
+
+Pour cela, on utilise la directive de template [`ngFor`](https://angular.io/guide/template-syntax#ngforof)qui créera autant de composant qu'il y a d'éléments concernés par un _Iterable_.
+
+Exemple du composant `word `dans `src/app/word/word.component.html` :
+
+```
+<!-- code avant le ngFor -->
+  <div
+    *ngFor="let rep of word.split('')"
+    class="col-1 box">
+    <app-word-grapheme class="in-box" [representation]="rep"></app-word-grapheme>
+  </div>
+  <!-- code après !-->
+```
+
+`word `est une propriété bindée déclarée dans `word/word.component.ts` qui contient le mot à afficher. On fait un `.split('')` pour transformer la `string `en `Array `et ainsi itérer dessus.
+
+On pourra ainsi créer le composant `word `dans `src/app/dictation/dictation.component.html` de la sorte :
+
+`<app-word [word]="currentWord"></app-word>`
+
+Où `currentWord `est pour l'instant défini dans `src/app/dictation/dictation.component.ts `:
+
+```
+// ...
+export class DictationComponent {
+  currentWord = "pamplemousse";
+// ...
+```
+
+# Résultat final
+
+Après la création de tous ces composants, votre fichier `src/app/dictation/dictation.component.html` devrait ressembler à ça :
+
+```
+<div class="container">
+  <div class="row no-gutters word-row">
+    <div class="col-1">
+      <div class="text-center">
+        <app-rounded-img [name]="currentChild"></app-rounded-img>
+      </div>
+    </div>
+    <div class="col-4"></div>
+    <div class="col-2">
+      <div class="text-center">
+        <app-word-img [name]="currentWord"></app-word-img>
+      </div>
+    </div>
+    <div class="col-1"></div>
+    <div class="col-1">
+      <app-icon-button name="grid-two-up"></app-icon-button>
+    </div>
+    <div class="col-1">
+      <app-icon-button name="random"></app-icon-button>
+    </div>
+    <div class="col-2">
+      <app-reveal-button></app-reveal-button>
+    </div>
+  </div>
+  <app-word [word]="currentWord"></app-word>
+  <div *ngFor="let row of [0, 1, 2]" class="row no-gutters grapheme-row justify-content-center">
+    <div *ngFor="let rep of graphemeRow(row)" class="col-1 box">
+      <app-board-grapheme class="in-box" [representation]="rep"></app-board-grapheme>
+    </div>
+  </div>
+  <div class="text-center word-row">
+    <app-icon-button name="arrow-thick-right" text=" Ou, Oi, Eau"></app-icon-button>
+  </div>
+</div>
+```
+
+N'oubliez pas de définir `currentChild `dans `src/app/dictation/dictation.component.ts `, ainsi que les fonctions nécessaires à l'affichage des `board-grapheme `:
+
+```
+// ...
+export class DictationComponent implements OnInit {
+
+  currentWord = "pamplemousse";
+  currentChild = "child";
+
+  boardGraphemes = Array.from("aeéèêiïîoôuybcçdfghjklmnpqrstvwxz");
+
+  graphemeRow(num: number) {
+    const rowLength = 11;
+    const start = num * rowLength;
+    return this.boardGraphemes.slice(start, start + rowLength);
+  }
+// ...
+```
+
+Après avoir fait ce découpage intensif, vous pouvez passer à l'étape suivante.
+
+# Rappel sur le templating
+
+## Utilisation côté html
+
+Quand on passe une propriété statique (uniquement pour les chaînes de caractères) :
+
+`<icon-button name="random"></icon-button>`
+
+Quand on passe une propriété dynamique (lié souvent à une propriété d'un composant ou une variable de template) :
+
+`<board-grapheme [representation]="rep"></board-grapheme>`
+
+Ici `rep `est une variable locale de template.
+
+## Définition d'une propriété Dom dans le composant
+
+Pour permettre à une propriété d'un composant d'être définie dans sa déclaration Html, il faut utilisé le décorateur `@Input()` comme ceci :
+
+```
+// Ajout de l'import
+import { Component, Input } from "@angular/core";
+// ...
+export class GraphemeComponent {
+  // Déclaration d'une propriété Dom "representation"
+  @Input() representation: string;
+}
+```
+
+# L'interpolation
+
+Une fois que notre composant contient des propriétés (bindées ou non), on peut les afficher dans son template.
+
+Exemple de la déclaration du composant `grapheme.component.ts` (pas besoin d'utiliser un fichier html externe vu que le template est minimaliste) :
+
+```
+@Component({
+  selector: "grapheme",
+  // Les {{ }} permettent d’interpréter du code, seul les propriétés internes au composant sont accessibles
+  template: "{{representation}}",
+  styleUrls: ["./grapheme.component.css"]
+})
+```
