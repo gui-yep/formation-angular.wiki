@@ -48,7 +48,7 @@ Il suffit donc de prendre le code de `app.component.html`, `app.component.css` e
 
 Il ne vous reste plus qu'à modifier `app.component.html` et le tour est joué !
 
-`<!-- Code à mettre an app.component.html -->`
+`<!-- Code à mettre an app.component.html --><br/>`
 `<app-dictation></app-dictation>`
 
 _Note : tous nos composants seront écrit en suivant les [guides de style définis pour Angular](https://angular.io/guide/styleguide)._
