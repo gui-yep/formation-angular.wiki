@@ -63,7 +63,7 @@ On aimerait mettre dans un composant à part, le code suivant qui est utilisé p
 
 ```
 <!-- du code avant -->
-    `<button class="btn btn-primary btn-sm"><span class="oi oi-random"></span></button>
+    <button class="btn btn-primary btn-sm"><span class="oi oi-random"></span></button>
 <!-- du code après -->
 ```
 
