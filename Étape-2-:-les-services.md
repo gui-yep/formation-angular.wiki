@@ -308,13 +308,13 @@ export class GraphemeService {
 }
 ```
 
-La fonction `getGraphemes `récupère les graphèmes décrits dans le fichier `graphemes-fr.ts` et les transforme en instances de type `Grapheme`, elle renvoie un objet de type `LanguageGraphemes`.
+La fonction `getGraphemes `récupère les graphèmes décrits dans le fichier `grapheme-fr.ts` et les transforme en instances de type `Grapheme`, elle renvoie un objet de type `LanguageGraphemes`.
 
 Veillez à modifier le fichier `app.module.ts` afin qu'il inclue `GraphemeService `dans les `providers`.
 
 **Exercice**
 
-En utilisant `GraphemeService `dans le composant `dictation`, vous récupérerez les graphèmes à l'initialisation du composant dans la fonction `ngOnInit `qui doit être déjà déclaré si vous avez utilisé `angular-cli `pour généré le fichier.
+En utilisant `GraphemeService `dans le composant `dictation`, vous récupérerez les graphèmes à l'initialisation du composant dans la fonction `ngOnInit `qui doit être déjà déclarée si vous avez utilisé `angular-cli `pour généré le fichier.
 
 Vous transformerez ainsi la variable `boardGraphemes `qui était jusqu'ici de type `string[]` par une variable de type `Grapheme[]` et dont le contenu est l'ensemble des voyelles et des consonnes.
 
@@ -326,14 +326,194 @@ this.boardGraphemes = [
 ];
 ```
 
-Maintenant, il faut modifier cette partie du fichier `dictation.component.html` pour utiliser la propriété `representation `des graphèmes :
+Maintenant, il faut modifier cette partie du fichier `dictation.component.html` comme ceci pour utiliser la propriété `representation `des graphèmes :
 
 ```html
 <div
-  *ngFor="let rep of graphemeRow(row)"
+  *ngFor="let grapheme of graphemeRow(row)"
   class="col-1 box">
-  <board-grapheme class="in-box" [representation]="rep"></board-grapheme>
+  <app-board-grapheme class="in-box" [representation]="grapheme.representation"></app-board-grapheme>
 </div>
 ```
 
 Vous devriez voir à nouveau les lettres s'afficher.
+
+## Données distantes
+### `WordService`
+
+Les mots présents dans l'application, ont quand à eux vocation à pouvoir être administrés par l'utilisateur.
+Il convient donc d'utiliser un service distant.
+
+Pour des raisons de simplicité, nous allons dans un premier temps utiliser un fichier `.json` statique au lieu de données dynamiques renvoyées par un serveur web.
+
+Sauvegarder [le fichier json présent sur github](https://raw.githubusercontent.com/dedesite/formation-angular/ca991ef9ce03c0a83df07efde5999a3d199dfebb/src/assets/data/words-fr.json) et enregistrez le dans `src/assets/data/words-fr.json`.
+
+Dans ce fichier, un mot est représenté par un tableau de `string`, si la lettre représentée ne correspond au phonème, alors on peut préciser le phonème à utiliser en la précédent d'un `_`. Ex : le `g` de `étagère` se prononce `j`, alors on décrira la lettre comme ça `g_j`.
+
+Une lettre peut aussi être muette alors on la décrira avec un `_` à la fin. Ex: le `e` de `balle` s'écrit `e_`
+
+Encore une fois, on a un format de fichier simple à écrire et transporter mais il faut pouvoir transformer son contenu en instance de type `Word` que l'on va créer.
+
+Créez le fichier `word-grapheme/word-grapheme.model.ts` : 
+
+```ts
+import { Grapheme, GraphemeType } from "../grapheme/grapheme.model";
+
+export class WordGrapheme extends Grapheme {
+  constructor(
+    graphemeType: GraphemeType,
+    // a word grapheme has only one phonem
+    phonem: string,
+    representation: string,
+    private _isMute: boolean = false,
+    private _isFound: boolean = false
+  ) {
+    super(graphemeType, [phonem], representation);
+    if (this._isMute) this.color = "grey";
+  }
+
+  get isFound() {
+    return this._isFound;
+  }
+}
+```
+
+Puis le fichier `word-grapheme/word-grapheme.service.ts` : 
+
+```ts
+import { Injectable } from "@angular/core";
+
+import {
+  GraphemeService,
+  LanguageGraphemes
+} from "../grapheme/grapheme.service";
+import { GraphemeType } from "../grapheme/grapheme.model";
+import { WordGrapheme } from "../word-grapheme/word-grapheme.model";
+
+@Injectable()
+export class WordGraphemeService {
+  graphemes: LanguageGraphemes;
+
+  constructor(private graphemeService: GraphemeService) {
+    this.graphemes = this.graphemeService.getGraphemes();
+  }
+
+  private getWordGraphemeType(description) {
+    if (description.length > 1 && !description.includes("_")) {
+      return GraphemeType.complex;
+    }
+    const isVowel = this.graphemes.vowels.some(
+      v => v.representation === description.charAt(0)
+    );
+    return isVowel ? GraphemeType.vowel : GraphemeType.consonant;
+  }
+
+  // graphems that sounds differently contains a '_'
+  // and the second part is the phonem
+  // Note that muted words don't have phonems
+  private getWordGraphemePhonem(description) {
+    return description.split("_").pop();
+  }
+
+  // graphems that sounds differently contains a '_'
+  // and the first part is their representation
+  private getWordGraphemeRepresentation(description) {
+    return description.split("_").shift();
+  }
+
+  // Muted graphems ends with a '_' (ie 'e_' for graine)
+  private isMuted(description) {
+    return description.endsWith("_");
+  }
+
+  createFromDescription(description) {
+    return new WordGrapheme(
+      this.getWordGraphemeType(description),
+      this.getWordGraphemePhonem(description),
+      this.getWordGraphemeRepresentation(description),
+      this.isMuted(description)
+    );
+  }
+}
+```
+
+Ensuite le fichier `word/word.model.ts` : 
+
+```ts
+import { WordGrapheme } from "../word-grapheme/word-grapheme.model";
+
+export class Word {
+  _fileName: string;
+  constructor(private _graphemes: WordGrapheme[]) {
+    this._fileName = this._graphemes.reduce(
+      (fileName, g) => `${fileName}${g.representation}`,
+      ""
+    );
+  }
+
+  get graphemes() {
+    return this._graphemes;
+  }
+
+  get fileName() {
+    return this._fileName;
+  }
+}
+```
+
+et le fichier `word/word.service.ts` qui crée des modèles de type `Word` à partir de la description d'un mot : 
+
+```ts
+import { Injectable } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+
+import { Observable } from "rxjs/Observable";
+import { map } from "rxjs/operators";
+
+import { Word } from "./word.model";
+import { WordGrapheme } from "../word-grapheme/word-grapheme.model";
+import { WordGraphemeService } from "../word-grapheme/word-grapheme.service";
+
+type wordsDesc = {
+  words: string[][];
+};
+
+@Injectable()
+export class WordService {
+  constructor(
+    private wordGraphemeService: WordGraphemeService,
+    private http: HttpClient
+  ) {}
+
+  private createWordFromDescription(wordDesc) {
+    const wordGr: WordGrapheme[] = [];
+
+    for (let desc of wordDesc) {
+      wordGr.push(this.wordGraphemeService.createFromDescription(desc));
+    }
+    return new Word(wordGr);
+  }
+  getWords(): Observable<Word[]> {
+    return this.http.get<wordsDesc>("/assets/data/words-fr.json").pipe(
+      map(data => {
+        return data.words.map(wordDesc => {
+          return this.createWordFromDescription(wordDesc);
+        });
+      })
+    );
+  }
+}
+```
+
+_Notez l'utilisation de la librairie RxJs qui converti en sorte de "super Promise" le résultat d'une requète Http_
+
+##### Exercice
+
+Modifiez les composants `grapheme`, `board-grapheme` et `word-grapheme` afin qu'ils prennent en propriété `@Input` non plus une `string` `representation` mais un `Grapheme` qui a une propriété `representation`.
+
+Le type du `grapheme` du composant `word-grapheme` doit être `WordGrapheme` et non simplement `Grapheme`.
+`word-grapheme` doit maintenant aussi avoir son propre template car le grapheme du mot ne doit s'afficher que si la propriété `isFound` est vraie, comme cela : 
+
+```html
+<div *ngIf="grapheme.isFound">{{grapheme.representation}}</div>
+```
