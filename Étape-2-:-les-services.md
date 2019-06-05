@@ -467,7 +467,7 @@ et le fichier `word/word.service.ts` qui crée des modèles de type `Word` à pa
 import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 
-import { Observable } from "rxjs/Observable";
+import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
 
 import { Word } from "./word.model";
@@ -508,12 +508,3 @@ export class WordService {
 _Notez l'utilisation de la librairie RxJs qui converti en sorte de "super Promise" le résultat d'une requète Http_
 
 ##### Exercice
-
-Modifiez les composants `grapheme`, `board-grapheme` et `word-grapheme` afin qu'ils prennent en propriété `@Input` non plus une `string` `representation` mais un `Grapheme` qui a une propriété `representation`.
-
-Le type du `grapheme` du composant `word-grapheme` doit être `WordGrapheme` et non simplement `Grapheme`.
-`word-grapheme` doit maintenant aussi avoir son propre template car le grapheme du mot ne doit s'afficher que si la propriété `isFound` est vraie, comme cela : 
-
-```html
-<div *ngIf="grapheme.isFound">{{grapheme.representation}}</div>
-```
