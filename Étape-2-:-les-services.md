@@ -341,7 +341,7 @@ Vous devriez voir à nouveau les lettres s'afficher.
 ## Données distantes
 ### `WordService`
 
-Les mots présents dans l'application, ont quand à eux vocation à pouvoir être administrés par l'utilisateur.
+Les mots présents dans l'application, ont quant à eux vocation à pouvoir être administrés par l'utilisateur.
 Il convient donc d'utiliser un service distant.
 
 Pour des raisons de simplicité, nous allons dans un premier temps utiliser un fichier `.json` statique au lieu de données dynamiques renvoyées par un serveur web.
