@@ -508,3 +508,62 @@ export class WordService {
 _Notez l'utilisation de la librairie RxJs qui converti en sorte de "super Promise" le résultat d'une requète Http_
 
 ##### Exercice
+
+Modifiez les composants `grapheme` et `word-grapheme` afin qu'ils prennent en propriété `@Input` non plus une `string` `representation` mais un `Grapheme` qui a une propriété `representation`.
+
+Le type du `grapheme` du composant `word-grapheme` doit être `WordGrapheme` et non simplement `Grapheme`.
+`word-grapheme` doit maintenant aussi avoir son propre template car le grapheme du mot ne doit s'afficher que si la propriété `isFound` est vraie, comme cela : 
+
+```html
+<div *ngIf="grapheme.isFound">{{grapheme.representation}}</div>
+```
+
+_Note : En cas de soucis, vérifiez bien dans les fichiers `.ts` des composants `grapheme`, `word-grapheme` et `board-grapheme`  que les templates `html` sont appelés grâce à `templateUrl` et non juste `template`._
+
+Pour que cela fonctionne, vous devez aussi modifier le composant `word` afin que le type de sa propriété `word` soit `Word` et non plus `string`.
+
+Le composant `dictation` doit quand à lui récupérer les mots grâce au `WordService` (qu'il faudra importer et injecter) dans `ngOnInit` de cette manière :
+
+```ts
+this.wordService.getWords().subscribe(words => {
+  // Veillez à bien déclarer words avec le type Word[]
+  this.words = words;
+  this.setRandomCurrentWord();
+});
+```
+
+_Note : N'oubliez pas d'importer vos nouveaux services en tant que `providers `dans `app.module.ts`_
+
+
+Voici le code de la fonction `setRandomCurrentWord` : 
+```ts
+setRandomCurrentWord() {
+  const pos = Math.floor(Math.random() * this.words.length);
+  this.currentWord = this.words[pos];
+} 
+```
+
+**Attention : maintenant que `currentWord` est défini de manière asynchrone, il n'est pas toujours disponible pour la vue et on peut donc se retrouver avec des erreurs de template, veillez à bien mettre l'instruction `ngIf` suivante pour tous les composants qui utilisent `currentWord`.**
+
+```html
+<word *ngIf="currentWord" [word]="currentWord"></word>
+```
+
+Enfin il ne nous reste plus qu'à rajouter un appel à la fonction `setRandomWord` sur l'événement `click` du bouton random et tout est bon.
+
+## Des sons partout
+
+### Avant tout : récupérer les sons
+
+Vous trouverez la liste de tous les sons dans le repertoire `src/assets/sounds` de la branche `step-3-directive` sur la page `https://dedesite/formation-angular`. Clonez ce repository, faites un `git checkout step-3-directive`, copiez le dossier `sounds` ailleurs dans votre disque dur puis collez-le dans votre projet dans un nouveau dossier `sounds` dans `src/assets`.
+
+### Exercice
+
+Si vous en avez le temps et le courage, vous pouvez modifier le composant `word-img` afin qu'il joue le son du mot courant et prennent en paramètre non plus une `string` mais un `Word`.
+
+Vous pouvez aussi modifier le composant `grapheme` pour qu'il joue le phonem du `grapheme` sur l'événement `mousedown` (et pas `click` pour que le son se joue même quand on fait un glisser/déposer).
+
+
+## A venir
+
+Pour l'instant, le mot ne s'affiche plus car les graphèmes ne sont pas trouvés. Dans la prochaine étape, nous allons rajouter les fonctionnalités de glisser/déposer pour pouvoir vraiment utiliser notre application.
