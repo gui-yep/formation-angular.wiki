@@ -94,7 +94,7 @@ Et déplacez là à côté de sa consœur dans le dossier `src/app/dnd`.
 
 ### Imports
 
-`DroppableDirective` a besoin de `ElementRef` et `HostListener` comme `draggableDirective`, mais par contre, elle ne prendra pas de données en `Input` mais émettra un événement quand un élément des droppé dessus. Il faut donc rajouté `Output` et `EventEmitter` dans les imports.
+`DroppableDirective` a besoin de `ElementRef` et `HostListener` comme `draggableDirective`, mais par contre, elle ne prendra pas de données en `Input` mais émettra un événement quand un élément est droppé dessus. Il faut donc rajouter `Output` et `EventEmitter` dans les imports.
 
 ### Déclaration de l'événement `dropped`
 
