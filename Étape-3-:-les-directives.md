@@ -6,7 +6,7 @@ Dans cette étape, nous allons créer des _directives_ angular pour rendre un é
 
 ## DraggableDirective
 
-Nous allons commencé par créer la directive `appDragable` qui nous permettra de rendre un élément `draggable`.
+Nous allons commencé par créer la directive `appDraggable` qui nous permettra de rendre un élément `draggable`.
 
 Pour cela, utilisons encore une fois `ng-cli` : 
 
@@ -47,7 +47,7 @@ this.el.nativeElement.draggable = "true";
 
 #### `dragstart`
 
-Via le décorateur `@HostListener` déclaré une fonction qui écoute sur l'événement `dragstart`. 
+Via le décorateur `@HostListener` déclarez une fonction qui écoute sur l'événement `dragstart`. 
 
 Attention, cette fonction à besoin de l'événement DOM natif, il faut donc le préciser dans la directive comme cela : 
 
