@@ -205,3 +205,10 @@ Et rajouter un événement dans `word-grapheme.component.ts` :
 Voilà, on a deux belles directives qui fonctionnent.
 
 Vous pouvez passer à l'étape suivante ou tenter d'aller plus loin :).
+
+
+Nos directives fonctionnent, en revanche, quand une lettre est trouvée, il faudrait qu'elle apparaisse dans le mot.
+
+Puis aussi, il faudrait que lorsque toutes les lettres sont trouvées, le son du mot soit joué et après qu'un nouveau mot soit choisi aléatoirement.
+
+Vous pouvez vous amuser à modifier le code de l'application, notamment `word-grapheme.component.html` , `word.model.ts`, `word.component.ts`, `word.component.html` et d'autres pour réaliser ces quelques tâches.
