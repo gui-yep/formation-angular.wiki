@@ -156,7 +156,7 @@ appDroppable (dropped)="onDrop($event, grapheme)"
 _Note : Pour que cela fonctionne, il faut que la `<div>` contenant le composant ait une hauteur minimale, Vous pouvez lui rajouter ces classes CSS à cette intention, comme ceci :_
 
 ```html
-class="stretch grapheme word-grapheme"
+class="stretch"
 ```
 
 Et dans `word-grapheme.component.css` : 
