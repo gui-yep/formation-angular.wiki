@@ -153,6 +153,21 @@ Le composant `word-grapheme` doit être `droppable`, rajoutons cette propriété
 appDroppable (dropped)="onDrop($event, grapheme)"
 ```
 
+_Note : Pour que cela fonctionne, il faut que la `<div>` contenant le composant ait une hauteur minimale, Vous pouvez lui rajouter ces classes CSS à cette intention, comme ceci :_
+
+```html
+class="stretch grapheme word-grapheme"
+```
+
+Et dans `word-grapheme.component.css` : 
+
+```css
+.stretch {
+  width: 100%;
+  height: 100%;
+}
+```
+
 Il faut maintenant créer la fonction `onDrop` dans `word-grapheme.component.ts` pour gérer le drop.
 
 ```ts
