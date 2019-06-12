@@ -269,3 +269,68 @@ Modifiez le composant `dashboard` (le fichier `.html` et le `.ts`) pour qu'il af
 Vous récupérerez les enfants grâces à la méthode `getChildren` de `ChildService` qui devra s'appeler dans le `ngOnInit`.
 
 ## Des champs de formulaire personnalisés
+
+Notre application doit s'adapter au niveau de l'enfant (correspondant à petite,
+moyenne et grande section) et proposer des mots qui sont à sa portée.
+
+Pour cela, il faut pouvoir sélectionner son niveau.
+
+Des bouton radio ou une dropdown n'étant pas très _sexys_, je me suis dis qu'un
+[_groupe de boutons_](https://getbootstrap.com/docs/4.0/components/button-group/)
+présent dans [Twitter bootstrap](https://getbootstrap.com) ferait mieux l'affaire.
+
+Essayez de créer de toute pièce un composant `level-selector` que l'on
+utiliserait ainsi dans `child.component.html` :
+
+```html
+ <app-level-selector 
+  [level]="child.level" 
+  (levelChange)="onLevelUpdate($event)"
+  id="level" name="level">
+</app-level-selector>
+```
+
+Je vous laisse chercher. N'hésitez pas à demander si vous êtes bloqué :).
+
+## Modification d'un compte
+
+Un enfant évolue, s'améliore et son niveau peut ainsi changer. Il serait super
+de pouvoir utiliser le composant `child` non pas uniquement pour la création,
+mais aussi pour l'édition d'un compte déjà existant.
+
+Modifiez le composant `child` ainsi que `dashboard` pour permettre l'édition
+d'un compte existant.
+
+Vous aurez besoin de la méthode `saveChild` de `ChildService` ainsi que de
+pouvoir passer l'`id` du compte enfant dans les routes.
+
+Il faut pour cela ajouter une route dans `app-routing.module.ts` :
+
+```ts
+{ path: "child/:id", component: ChildComponent },
+```
+
+Pour créer le lien c'est très simple, exemple dans un `div` :
+
+```html
+<div link="/dictation/{{child.id}}"></div>
+```
+
+Et voici le code de récupération du compte à mettre dans `child.component.ts` :
+
+```ts
+  ngOnInit() {
+    const id = this.route.snapshot.paramMap.get("id");
+    if (id !== null) {
+      this.childService.getChild(+id).subscribe(child => {
+        this.child = child;
+        this.submitMsg = "Modifier";
+      });
+    }
+  }
+```
+
+Notez que `route` est une variable de type `ActivatedRoute` présent dans
+`@angular/router` à injecter dans le constructeur.
+
+Voilà, bonne chance !
