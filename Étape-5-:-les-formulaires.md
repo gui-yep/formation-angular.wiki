@@ -313,7 +313,7 @@ Il faut pour cela ajouter une route dans `app-routing.module.ts` :
 Pour créer le lien c'est très simple, exemple dans un `div` :
 
 ```html
-<div link="/dictation/{{child.id}}"></div>
+<div link="/child/{{child.id}}"></div>
 ```
 
 Et voici le code de récupération du compte à mettre dans `child.component.ts` :
