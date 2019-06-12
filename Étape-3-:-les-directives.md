@@ -206,6 +206,7 @@ Voilà, on a deux belles directives qui fonctionnent.
 
 Vous pouvez passer à l'étape suivante ou tenter d'aller plus loin :).
 
+## Pour aller plus loin
 
 Nos directives fonctionnent, en revanche, quand une lettre est trouvée, il faudrait qu'elle apparaisse dans le mot.
 
