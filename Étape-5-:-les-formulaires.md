@@ -151,5 +151,5 @@ export class Child {
 Dans la déclaration de `ChildComponent`, créez une propriété privée `child` de
 type `Child` avec le décorateur `@Input()` et instanciez la (avec `new`) dès sa déclaration.
 
-Maintenant modifiez `child.component.html` pour rajouter du [http://www.learn-angular.fr/le-data-binding-angular/](two-way data binding)sur le champs `name` :
+Maintenant modifiez `child.component.html` pour rajouter du [http://www.learn-angular.fr/le-data-binding-angular](two-way data binding)sur le champs `name` :
 
