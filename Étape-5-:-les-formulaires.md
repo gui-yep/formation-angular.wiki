@@ -151,5 +151,121 @@ export class Child {
 Dans la déclaration de `ChildComponent`, créez une propriété privée `child` de
 type `Child` avec le décorateur `@Input()` et instanciez la (avec `new`) dès sa déclaration.
 
-Maintenant modifiez `child.component.html` pour rajouter du [two-way data binding](http://www.learn-angular.fr/le-data-binding-angular)sur le champs `name` :
+Maintenant modifiez `child.component.html` pour rajouter du [two-way data binding](http://www.learn-angular.fr/le-data-binding-angular) sur le champs `name` :
 
+```html
+<!--On affiche le nom pour se rendre compte qu'il se modifie en temps réel-->
+<h1>{{child.name}}</h1>
+<!--A rajouter dans le champs input-->
+<input [(ngModel)]="child.name" ...>
+```
+
+Essayez de modifier le champs Nom de votre formulaire, sympa non ?
+
+#### Validation
+
+La directive [`ngForm`](https://angular.io/api/forms/NgForm) nous permet de créer une _variable de template_ qui représente le formulaire courant et qui permet, entre autre, de déterminer s'il
+est valide ou non.
+
+Modifiez `child.component.html` comme suit :
+
+```html
+<form #childForm="ngForm">
+<!--Contenu du formulaire-->
+<button [disabled]="!childForm.form.valid" type="submit">Créer</button>
+```
+
+La propriété `disabled` du bouton est maintenant liée à la validité du
+formulaire !
+
+#### onSubmit
+
+Maintenant, il faut que notre formulaire _créé_ effectivement le compte de
+l'enfant via l'appel à l'api `children`.
+
+Rajoutez une callback sur le `submit` du formulaire :
+
+```html
+<form (ngSubmit)="onSubmit()" ...">
+```
+
+Créez la fonction correspondante dans `child.component.ts`.
+
+Voici le code du service permettant de manipuler les comptes enfants. Mettez le
+dans un nouveau fichier `src/app/child/child.service.ts` :
+
+```ts
+import { Injectable } from "@angular/core";
+import { HttpClient, HttpHeaders } from "@angular/common/http";
+
+import { map } from 'rxjs/operators';
+import { Observable } from "rxjs";
+
+import { Child } from "./child.model";
+
+const httpOptions = {
+  headers: new HttpHeaders({ "Content-Type": "application/json" })
+};
+
+@Injectable()
+export class ChildService {
+  private childrenUrl = "api/children";
+
+  constructor(private http: HttpClient) {}
+
+  getChildren(): Observable<Child[]> {
+    return this.http
+      .get<Child[]>(this.childrenUrl)
+      .pipe(map(children => children as Child[]));
+  }
+
+  getChild(id: number): Observable<Child> {
+    return this.http.get<Child>(`${this.childrenUrl}/${id}`);
+  }
+
+  addChild(child: Child): Observable<Child> {
+    return this.http.post<Child>(this.childrenUrl, child, httpOptions);
+  }
+
+  saveChild(child: Child): Observable<Child> {
+    return this.http.put<Child>(
+      `${this.childrenUrl}/${child.id}`,
+      child,
+      httpOptions
+    );
+  }
+  deleteChild(child: Child | number): Observable<Child> {
+    const id = typeof child === "number" ? child : child.id;
+    const url = `${this.childrenUrl}/${id}`;
+
+    return this.http.delete<Child>(url, httpOptions);
+  }
+}
+```
+
+N'oubliez pas de le rajouter dans les `providers` de `app.module.ts`.
+
+Maintenant rajoutez une propriété privée `childService` dans le constructeur de
+`ChildComponent` pour pouvoir utiliser ce service.
+
+Vous n'avez plus qu'à appeler la fonction `addChild` dans le `onSubmit`.
+
+```ts
+    this.childService.addChild(this.child).subscribe(child => {
+      // Chose à faire après avoir créé le compte
+    });
+```
+
+Une fois le compte créé, il faudrait pouvoir revenir en arrière pour le voir
+apparaître sur le `dashboard`. Nous avons déjà vu comment faire cela. Je vous
+laisse le faire.
+
+### Mise à jour du dashboard
+
+Quand on rajoute un compte, le `dashboard` n'est pas mis à jour et pour cause, il est complètement statique.
+
+Modifiez le composant `dashboard` (le fichier `.html` et le `.ts`) pour qu'il affiche la liste des comptes renvoyée par l'API `children`.
+
+Vous récupérerez les enfants grâces à la méthode `getChildren` de `ChildService` qui devra s'appeler dans le `ngOnInit`.
+
+## Des champs de formulaire personnalisés
