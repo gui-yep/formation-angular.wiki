@@ -17,7 +17,7 @@ Rajoutez ensuite ces 3 propriétés dans le `DictationComponent `:
 
 ```ts
 boardGraphemesType: GraphemeType = GraphemeType.simple;
-boardButtonText = " Ou, Oi, Eau";
+boardButtonText = "Ou, Oi, Eau";
 boardArrowOrientation = "right";
 ```
 
@@ -42,3 +42,8 @@ toggleBoardGraphemes() {
   }
 ````
 
+Vous pouvez à présent modifier le template `Html `de `dictation.component.html` comme ceci :
+
+<app-icon-button name="arrow-thick-{{boardArrowOrientation}}" text=" {{boardButtonText}}" (click)="toggleBoardGraphemes()"></app-icon-button>
+
+Et voilà, vous pouvez à présent changer les graphèmes du `board`.
