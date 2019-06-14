@@ -72,4 +72,14 @@ Il ne nous reste plus qu'à ajouter cette route au bouton en forme de clé à mo
 <app-icon-button name="wrench" routerLink="/admin"></app-icon-button>
 ```
 
-Et voilà, votre panneau d'administration devrait être fonctionnel. N'hésitez pas à rajouter quelques styles CSS personnalisés pour embellir le tout.
+Et voilà, votre panneau d'administration devrait être fonctionnel. N'hésitez pas à rajouter quelques styles CSS personnalisés dans `admin-child.component.css` pour embellir le tout, comme ceci par exemple :
+
+```css
+li {
+  margin: 5px;
+}
+
+app-icon-button {
+  margin-right: 5px;
+}
+```
