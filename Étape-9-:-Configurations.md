@@ -186,7 +186,7 @@ Voici enfin le code du fichier `config.component.html` :
         <div>
           <label for="use-accent">
             Différencier lettres et lettres accentuées
-            <input [(ngModel)]="config.useAccent" type="checkbox" id="use-accent" name="use-accent">
+            <input [(ngModel)]="config.useAccents" type="checkbox" id="use-accent" name="use-accent">
           </label>
         </div>
       </div>
