@@ -51,6 +51,8 @@ Occupons-nous maintenant du fichier `main.ts`. Il faut tout d'abord importer les
 import { app, BrowserWindow } from 'electron'
 import * as path from 'path'
 import * as url from 'url'
+
+require('../../server.js');
 ```
 
 ensuite, nous créons une variable qui contient une référence à la fenêtre du navigateur que l'on va créer : 
@@ -154,6 +156,12 @@ Echo !TMPR!>>tmp.txt
 )
 move tmp.txt %infile%
 pause
+```
+
+Il ne nous reste plus qu'à modifier légèrement le fichier server.js en lui rajoutant cette ligne, juste après la déclaration des variables : 
+
+```js
+app.use(express.static(__dirname + '/dist/formation-angular'));
 ```
 
 Vous pouvez vérifier que votre application fonctionne bien en lançant la commande `npm run electron` depuis la racine du projet. Normalement, une fenêtre s'ouvre et ouvre l'application.
