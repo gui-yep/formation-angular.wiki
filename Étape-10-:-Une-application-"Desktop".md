@@ -43,5 +43,114 @@ Le contenu du fichier `tsconfig.json` est similaire à celui du fichier du même
 }
 ```
 
+Occupons-nous maintenant du fichier `main.ts`. Il faut tout d'abord importer les dépendances requises :
 
+```ts
+import { app, BrowserWindow } from 'electron'
+import * as path from 'path'
+import * as url from 'url'
+```
+
+ensuite, nous créons une variable qui contient une référence à la fenêtre du navigateur que l'on va créer : 
+
+```ts
+let win: BrowserWindow
+```
+
+Il nous faut ensuite créer des `listeners `pour l'application que l'on a importée : 
+
+```ts
+app.on('ready', createWindow)
+
+app.on('activate', () => {
+  if (win === null) {
+    createWindow()
+  }
+})
+```
+
+_Note : Le `listener` `activate` n'est nécessaire que pour compiler l'application pour MacOS, qui se comporte différemment des autres systèmes d'exploitation._
+
+Nous allons ensuite créer la fonction `createWindow()`, qui va se charger de créer une fenêtre [Chromium](https://www.chromium.org/) qui contiendra notre application. Voici son code : 
+
+```ts
+function createWindow() {
+  win = new BrowserWindow({ width: 800, height: 600 })
+
+  win.loadURL(
+    url.format({
+      pathname: path.join(__dirname, `/../../dist/formation-angular/index.html`),
+      protocol: 'file:',
+      slashes: true,
+    })
+  )
+
+  win.webContents.openDevTools()
+
+  win.on('closed', () => {
+    win = null
+  })
+}
+```
+
+_Note : la ligne `win.webContents.openDevTools()` ne nous sert qu'à ouvrir les outils de développement à l'ouverture de la fenêtre. N'hésitez pas à supprimer cette ligne ultérieurement, quand l'application sera finalisée._
+
+# Compilation de `main.ts` et démarrage d'Electron
+
+Afin de pouvoir compiler notre `main.ts` en Javascript, il nous faut créer un nouveau script et spécifier à Electron le chemin d'entrée de l'application. À la racine du projet, ouvrez le fichier `package.json`, rajoutez une propriété `main` ainsi qu'un nouveau script nommé `electron `comme ceci : 
+
+```ts
+{
+  "name": "formation-angular",
+  "version": "0.0.0",
+  "main": "electron/dist/main.js",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve --proxy-config proxy.conf.json",
+    "build": "ng build",
+    "test": "ng test",
+    "lint": "ng lint",
+    "e2e": "ng e2e",
+    "electron": "ng build --base-href ./ && tsc --p electron && start cmd.exe /k server.bat &&  start cmd.exe /c indexchanger.bat && electron ."
+  }
+[...]
+```
+
+Vous pouvez remarquer l'utilisation de deux fichiers `.bat` que nous allons créer à la racine du projet. Il s'agit d'une solution temporaire qui va nous permettre de tester le bon déroulement de la compilation de notre application.
+
+Le premier, `server.bat`, va nous servir à lancer un serveur (afin de charger les fichiers avec le protocole `http://`) sans avoir besoin de passer par des lignes de commandes. voici son code :
+
+```bat
+cd dist/formation-angular
+php -S localhost:8080
+```
+
+Le second, `indexchanger.bat`, nous sert à modifier le fichier index.html qui va être généré lors de la compilation. En effet, bizarrement, le fichier généré ne contient pas la bonne `base`. Voici le code de `indexchanger.bat` : 
+
+```bat
+cd dist/angular-tour-of-heroes
+
+@echo off
+setlocal enabledelayedexpansion
+
+rem file name
+Set infile=index.html
+
+rem what to find
+Set find=./
+
+rem value to replace
+Set replace=http://localhost:8080/
+
+@echo off
+setlocal enabledelayedexpansion
+set COUNT=0
+for /F "tokens=* delims=," %%n in (!infile!) do (
+set LINE=%%n
+set TMPR=!LINE:%find%=%replace%!
+Echo !TMPR!>>tmp.txt
+)
+move tmp.txt %infile%
+pause
+```
 
