@@ -179,4 +179,4 @@ Cela peut prendre un peu de temps.
 
 Une fois la compilation effectuée, un nouveau dossier nommé `formation-angular-win32-x64` devrait avoir fait son apparition à la racine de votre projet. Ouvrez-le et exécutez le fichier `formation-angular.exe`. Vous pouvez à présent lancer votre application sans aucune ligne de code.
 
-Note : Il se peut que vous arriviez sur une fenêtre blanche, auquel cas il vous suffit de taper `Ctrl + R` pour recharger l'application.
+_Note : Il se peut que vous arriviez sur une fenêtre blanche, auquel cas il vous suffit de taper `Ctrl + R` pour recharger l'application._
