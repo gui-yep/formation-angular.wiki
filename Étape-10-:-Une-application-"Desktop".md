@@ -115,21 +115,14 @@ Afin de pouvoir compiler notre `main.ts` en Javascript, il nous faut créer un n
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e",
-    "electron": "ng build --base-href ./ && tsc --p electron && start cmd.exe /k server.bat &&  start cmd.exe /c indexchanger.bat && electron ."
+    "electron": "ng build --base-href ./ && tsc --p electron &&  start cmd.exe /c indexchanger.bat && electron ."
   }
 [...]
 ```
 
-Vous pouvez remarquer l'utilisation de deux fichiers `.bat` que nous allons créer à la racine du projet. Il s'agit d'une solution temporaire qui va nous permettre de tester le bon déroulement de la compilation de notre application.
+Vous pouvez remarquer l'utilisation d'un fichier `.bat` que nous allons créer à la racine du projet. 
 
-Le premier, `server.bat`, va nous servir à lancer un serveur (afin de charger les fichiers avec le protocole `http://`) sans avoir besoin de passer par des lignes de commandes. voici son code :
-
-```bat
-cd dist/formation-angular
-php -S localhost:8080
-```
-
-Le second, `indexchanger.bat`, nous sert à modifier le fichier index.html qui va être généré lors de la compilation. En effet, bizarrement, le fichier généré ne contient pas la bonne `base`. Voici le code de `indexchanger.bat` : 
+`indexchanger.bat` nous sert à modifier le fichier index.html qui va être généré lors de la compilation. En effet, bizarrement, le fichier généré ne contient pas la bonne `base`. Voici le code de `indexchanger.bat` : 
 
 ```bat
 cd dist/formation-angular
@@ -144,7 +137,7 @@ rem what to find
 Set find=./
 
 rem value to replace
-Set replace=http://localhost:8080/
+Set replace=http://localhost:3000/
 
 @echo off
 setlocal enabledelayedexpansion
