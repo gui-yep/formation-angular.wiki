@@ -158,3 +158,23 @@ app.use(express.static(__dirname + '/dist/formation-angular'));
 ```
 
 Vous pouvez vérifier que votre application fonctionne bien en lançant la commande `npm run electron` depuis la racine du projet. Normalement, une fenêtre s'ouvre et ouvre l'application.
+
+# Electron Packager
+
+Nous avons réussi à nous passer de navigateur (bien qu'en réalité, la fenêtre ouverte par `electron` est une fenêtre `Chromium`), mais pour l'instant nous avons toujours besoin de lancer l'application via des lignes de commande, ce qui n'est pas très pratique. Grâce à [electron packager](https://github.com/electron-userland/electron-packager), nous allons pouvoir en faire un exécutable.
+
+Il nous faut tout d'abord installer `electron-packager`, de manière globale et en tant que dépendance du projet, ainsi que la librairie `express` qui va servir les fichiers à l'application. Depuis la racine de l'application, lancez les trois lignes de commandes suivantes : 
+
+```
+npm install electron-packager -g
+npm install electron-packager --save-dev
+npm install express
+```
+
+Il ne vous reste plus qu'à lancer la compilation du code en fonction de votre système d'exploitation et de son architecture (n'oubliez pas, dans `main.ts`, d'enlever la ligne de code servant à ouvrir automatiquement les outils de développement), par exemple avec : 
+
+`electron-packager ./ --platform=win32 --arch=x64`
+
+Cela peut prendre un peu de temps.
+
+Une fois la compilation effectuée, un nouveau dossier nommé `formation-angular-win32-x64` devrait avoir fait son apparition à la racine de votre projet. Ouvrez-le et exécutez le fichier `formation-angular.exe`. Vous pouvez à présent lancer votre application sans aucune ligne de code.
