@@ -23,7 +23,7 @@ Le contenu du fichier `tsconfig.json` est similaire à celui du fichier du même
   "compileOnSave": false,
   "compilerOptions": {
     "baseUrl": "./",
-    "outDir": "./dist/out-tsc",
+    "outDir": "./dist",
     "sourceMap": true,
     "declaration": false,
     "module": "commonjs",
@@ -42,6 +42,8 @@ Le contenu du fichier `tsconfig.json` est similaire à celui du fichier du même
   }
 }
 ```
+
+_Note : Notez également le changement à la propriété `outDir`, qui passe à juste `./dist`._
 
 Occupons-nous maintenant du fichier `main.ts`. Il faut tout d'abord importer les dépendances requises :
 
@@ -128,7 +130,7 @@ php -S localhost:8080
 Le second, `indexchanger.bat`, nous sert à modifier le fichier index.html qui va être généré lors de la compilation. En effet, bizarrement, le fichier généré ne contient pas la bonne `base`. Voici le code de `indexchanger.bat` : 
 
 ```bat
-cd dist/angular-tour-of-heroes
+cd dist/formation-angular
 
 @echo off
 setlocal enabledelayedexpansion
@@ -154,3 +156,4 @@ move tmp.txt %infile%
 pause
 ```
 
+Vous pouvez vérifier que votre application fonctionne bien en lançant la commande `npm run electron` depuis la racine du projet. Normalement, une fenêtre s'ouvre et ouvre l'application.
