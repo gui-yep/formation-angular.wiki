@@ -89,6 +89,10 @@ function createWindow() {
     })
   )
 
+  setTimeout(function () {
+    win.reload();
+  }, 2000);
+
   win.webContents.openDevTools()
 
   win.on('closed', () => {
@@ -97,7 +101,9 @@ function createWindow() {
 }
 ```
 
-_Note : la ligne `win.webContents.openDevTools()` ne nous sert qu'à ouvrir les outils de développement à l'ouverture de la fenêtre. N'hésitez pas à supprimer cette ligne ultérieurement, quand l'application sera finalisée._
+_Notes : la ligne `win.webContents.openDevTools()` ne nous sert qu'à ouvrir les outils de développement à l'ouverture de la fenêtre. N'hésitez pas à supprimer cette ligne ultérieurement, quand l'application sera finalisée.
+
+Le timer, quant à lui, constitue une solution à un problème d'`electron` qui fait que le contenu n'est pas chargé tout de suite à la création de la fenêtre_
 
 # Compilation de `main.ts` et démarrage d'Electron
 
